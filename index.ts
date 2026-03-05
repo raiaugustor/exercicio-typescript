@@ -1,0 +1,45 @@
+type Produto = {
+  id: number;
+  nome: string;
+  preco: number;
+  categoria: string;
+  emEstoque: boolean;
+};
+
+const produtos: Produto[] = [
+  {
+    id: 1,
+    nome: "Monitor AORUS 240hz",
+    preco: 299.0,
+    categoria: "Eletrônicos",
+    emEstoque: true,
+  },
+  {
+    id: 2,
+    nome: "Console Playstation 5",
+    preco: 3999.9,
+    categoria: "Eletrônicos",
+    emEstoque: false,
+  },
+  {
+    id: 3,
+    nome: "Tênis Air Jordan",
+    preco: 1799.9,
+    categoria: "Esportes",
+    emEstoque: true,
+  },
+];
+
+function exibirProduto(produto: Produto): string {
+  const precoFormatado = produto.preco.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+  const status = produto.emEstoque ? "✅ disponível" : "❌ indisponível";
+  return `[${produto.categoria}] ${produto.nome} - ${precoFormatado} ${status}`;
+}
+
+console.log("=== Catálogo de Produtos ===\n");
+for (const produto of produtos) {
+  console.log(exibirProduto(produto));
+}
